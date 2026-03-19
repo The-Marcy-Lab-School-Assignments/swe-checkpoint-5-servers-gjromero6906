@@ -1,6 +1,7 @@
-# swe-checkpoint-5-servers
+cd ..# swe-checkpoint-5-servers
 
 **Sections:**
+
 - [Setup](#setup)
 - [Build a Server (28 points)](#build-a-server-28-points)
   - [API Reference](#api-reference)
@@ -43,10 +44,12 @@ When you are finished, create a pull request and tag your instructor for review.
 Build a working Express server with MVC architecture that powers the provided frontend application.
 
 **Provided (do not modify):**
+
 - `frontend/` — A frontend application (HTML, CSS, and JavaScript) that sends `fetch` requests to your server's API. If your server is implemented correctly, the frontend will work without any changes.
 - `package.json` — Project configuration with `express` as a dependency
 
 **Files you complete:**
+
 - `server/index.js` — Express app setup, middleware, and endpoint definitions
 - `server/models/petModel.js` — In-memory data model
 - `server/controllers/petControllers.js` — Controller functions
@@ -64,12 +67,14 @@ The frontend expects the following API endpoints to exist on your server:
 | `DELETE` | `/api/pets/:id` | —                   | Delete a pet           | `200`          |
 
 **Error responses:**
+
 - Return `404` with `{ "message": "..." }` when a pet is not found
 - Return `400` with `{ "message": "..." }` when a required field (`name`) is missing
 
 ### Step 1: Set Up the Express App
 
 In `server/index.js`:
+
 1. Create a `logRoutes` middleware function that logs the method and URL of every request (along with the current time) and calls `next()`
 2. Register middleware in this order: `logRoutes`, `express.json()`, `express.static()`
 3. The `express.static()` middleware should serve static assets from the `frontend/` folder.
@@ -78,6 +83,7 @@ In `server/index.js`:
 ### Step 2: Build the Model
 
 In `server/models/petModel.js`:
+
 1. Create an in-memory array with 2-3 starter pets (each with an `id` and `name`). Use the `getId()` helper to assign each pet's `id`.
 2. Implement all 5 methods: `create`, `list`, `find`, `update`, `destroy`
 3. Model methods should NOT use `req` or `res` — they only manage data
@@ -85,6 +91,7 @@ In `server/models/petModel.js`:
 ### Step 3: Build the Controllers
 
 In `server/controllers/petControllers.js`:
+
 1. Import the petModel methods
 2. Implement all 5 controller functions: `createPet`, `listPets`, `getPet`, `updatePet`, `deletePet`
 3. Each controller should parse inputs from `req`, call the appropriate model method, and send the response with the correct status code
@@ -93,6 +100,7 @@ In `server/controllers/petControllers.js`:
 ### Step 4: Define REST Endpoints
 
 In `server/index.js`:
+
 1. Import the controllers
 2. Define all 5 RESTful routes (see the API Reference table above)
 3. Routes should be defined after middleware registration
@@ -102,6 +110,7 @@ In `server/index.js`:
 After your server is working, use `curl` to test each endpoint.
 
 You must demonstrate:
+
 1. A `GET` retrieving all pets
 2. A `GET` with a valid ID showing a 200 response
 3. A `GET` with an invalid ID showing a 404 response
@@ -138,6 +147,7 @@ curl http://localhost:8080/api/pets -i
 ## Complete Code Grading Checklist (28 points)
 
 **Express Setup (6 pts)**
+
 - [ ] Express app is created and listens on a port
 - [ ] `express.json()` middleware is registered
 - [ ] `express.static()` serves the `frontend/` folder
@@ -146,6 +156,7 @@ curl http://localhost:8080/api/pets -i
 - [ ] Server starts without errors
 
 **Model (8 pts)**
+
 - [ ] In-memory array is private to the module (not exported directly)
 - [ ] `create()` returns a new pet with a unique `id`
 - [ ] `list()` returns a copy of all pets
@@ -156,6 +167,7 @@ curl http://localhost:8080/api/pets -i
 - [ ] Model methods do not use `req` or `res` (proper separation of concerns)
 
 **Controllers (10 pts)**
+
 - [ ] Controllers import and use the model (no direct array manipulation)
 - [ ] `createPet` reads from `req.body`, returns `201` status with the new pet
 - [ ] `listPets` sends the full list of pets
@@ -168,6 +180,7 @@ curl http://localhost:8080/api/pets -i
 - [ ] No model logic lives in controllers (separation of concerns)
 
 **REST Endpoints (4 pts)**
+
 - [ ] Routes follow REST conventions (correct methods + URL patterns)
 - [ ] Path parameters are used for single-resource endpoints (`:id`)
 - [ ] All 5 CRUD routes are defined
